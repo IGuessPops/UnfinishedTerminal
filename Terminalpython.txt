@@ -1,0 +1,139 @@
+def spcalc():
+    usernamechanged = False
+    aliasset = False
+    username = "Termiuser"
+
+    calc1 = False
+    calc2 = False
+    calc3 = False
+
+    print(f"<{calc1}>:<{calc2}>:<{calc3}>//:'Calculators should = False' ")
+    print("<Begin?>")
+    checker = input("~y/n/~")
+    if checker == "n":
+        return
+    if checker == "y":
+
+
+        while True:
+            user = input(f"/Users/{username}@:/~")
+            
+            if user == "username/change":
+                usernamechanged = True
+                usernamestate = input("~~~")
+                username = usernamestate
+
+            if user == "whoami":
+                print(f"<!><{username}><!>")
+            
+            if user == "?username/changed":
+                print(usernamechanged)
+            
+            if user == "clear":
+                print("\n"*100)
+            if user == "c":
+                print("\n"*100)
+
+            if user == "/calc1/make/true/":
+                if calc1 == True:
+                    print("Calc1><IS already True><!>")
+                elif calc1 == False:
+                    calc1 = True
+            if user == "/calc1/make/false/":
+                if calc1 == False:
+                    print("<Calc1><IS already False><!>")
+                elif calc1 == True:
+                    calc1 = False
+            if user == "/all/calcs/true":
+                calc1 = True
+                calc2 = True
+                calc3 = True
+            if user == "/all/calcs/false":
+                calc1 = False
+                calc2 = False
+                calc3 = False
+
+            if user == "create/alias":
+                if aliasset == True:
+                    print("<Alias is already setup do 'change/alias'for a change>")
+                elif aliasset == False:
+                    aliasset = True
+                    aliascreater = input("@AC~~>")
+                    alias = aliascreater
+            
+            
+
+            if user == "whoami-alias":
+                if aliasset == False:
+                    print("<NO alias is setup do 'create/alias'>")
+                elif aliasset == True:
+                    print(f"<'{alias}'>")
+
+            if user == "?alias/set":
+                print(aliasset)
+
+            if user == "change/alias":
+                if aliasset == False:
+                    print("<Alias is not even set><!>")
+                elif aliasset == True:
+                    print("<Are you sure you?><y/n>")
+                    checker = input("~>")
+                    if checker == "n":
+                        print("No alias change.")
+                    elif checker == "y":
+                        aliaschange = input("<changing~>")
+                        alias = aliaschange
+            
+            if user == "gobyalias":
+                if aliasset == False:
+                    print("<NO alias Created, do 'create/alias'>")
+                elif aliasset == True:
+                    checker = input("<Are you sure><?><y/n><~>")
+                    if checker == "n":
+                        print("<Not going by alias anymore><!>")
+                    elif checker == "y":
+                        username = alias
+
+            
+            #--Complex calculatorsystem----
+            if user == "cd -calc+":
+                calc1 = True
+                calculator1 = float(input("1.>"))
+                calculator2 = float(input("2.>"))
+                summary = calculator1 + calculator2
+                checker = input("<Another problem?:><y/n>> ")
+                if checker == "n":
+                    print(f"<<The first problem summed to <{summary}> >>")
+                    calc1 = False
+                elif checker == "y":
+                    calc2 = True
+                    calculator1v = float(input("3.>"))
+                    calculator2v = float(input("4.>"))
+                    summaryv1 = calculator1v + calculator2v
+                    checker = input("<Another problem?:><y/n>> ")
+                    if checker == "n":
+                        calc1 = False
+                        calc2 = False
+                        print(f"<<The first problem summed to <{summary}> >>")
+                        print(f"The second problem summed to <{summaryv1}> >>")
+                    elif checker == "y":
+                        calc3 = True
+                        print("<Last possible equation><!>")
+                        calculator3v = float(input("5.>"))
+                        calculator4v = float(input("6.>"))
+                        summaryv2 = calculator3v + calculator4v
+                        checker = input("<Done><?><y/y> ") #Only possible for yes...
+                        if checker == "y":
+                            print(f"<The first problem summed to <{summary}> >>")
+                            print(f"The second problem summed to <{summaryv1}> >>")
+                            print(f"The third problem summed to <{summaryv2}> >>")
+
+            if user == "?calc/state": #to show whether there false or true for testing
+                print(calc1)
+                print(calc2)
+                print(calc3)
+
+
+
+
+spcalc()
